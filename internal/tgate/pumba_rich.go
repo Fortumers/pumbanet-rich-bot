@@ -57,7 +57,7 @@ func richMenu(text string, kb *Keyboard) (string, *Keyboard, bool) {
 			count++
 		}
 		if group.Len() > 0 {
-			out.WriteString(`<tg-button-row align="left">` + group.String() + `</tg-button-row>`)
+			out.WriteString(`<tg-button-row align="center">` + group.String() + `</tg-button-row>`)
 		}
 		if len(remainder) > 0 {
 			native.InlineKeyboard = append(native.InlineKeyboard, remainder)

@@ -19,6 +19,9 @@ func TestPumbaRichMenuPreservesActions(t *testing.T) {
 	if !ok || !strings.Contains(body, `<b>Account</b><br>Welcome`) || !strings.Contains(body, `data="tn:42" style="primary">A &amp; B`) || !strings.Contains(body, `url="https://t.me/PumbaHelp"`) || !strings.Contains(body, `data="m"`) {
 		t.Fatalf("bad rich payload: %s", body)
 	}
+	if strings.Count(body, `<tg-button-row align="center">`) != 2 || strings.Contains(body, `align="left"`) {
+		t.Fatalf("rows are not centered: %s", body)
+	}
 	if len(native.InlineKeyboard) != 1 || len(native.InlineKeyboard[0]) != 2 || native.InlineKeyboard[0][0].WebApp == nil || native.InlineKeyboard[0][1].CopyText == nil {
 		t.Fatalf("special native buttons lost: %+v", native)
 	}
