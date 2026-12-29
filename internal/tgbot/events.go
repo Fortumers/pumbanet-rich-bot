@@ -7,6 +7,7 @@ import (
 	"errors"
 	"log/slog"
 	"strconv"
+	"time"
 
 	"subsbot/internal/db"
 	"subsbot/internal/domain"
@@ -93,6 +94,19 @@ func (b *Bot) HandleEvent(ctx context.Context, e events.Event) error {
 		if e.Type == events.PaymentPaid {
 			if u.ID == 0 {
 				return nil // a subscription that is gone has nothing to be thanked for
+			}
+			// Payment and provisioning already succeeded. Naming is best-effort and must
+			// never stop the receipt or issue a second subscription on an event replay.
+			if p.Created {
+				if remote, ok := b.d.Backend.(*Remote); ok && remote.sdk != nil {
+					var renamed bool
+					renameCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+					err := remote.sdk.call(renameCtx, "RenamePurchase", []any{u.ID, e.TgID}, &renamed)
+					cancel()
+					if err != nil {
+						b.d.Log.Warn("telegram: subscription name", "user", u.ID, "err", err)
+					}
+				}
 			}
 			b.paid(ctx, e.TgID, p, u)
 			b.autoEvent(ctx, e, u) // plus: the admin's message after a payment
