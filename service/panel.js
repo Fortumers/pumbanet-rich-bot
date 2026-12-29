@@ -66,6 +66,17 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
   const one = (id) => get("/users/{id}", { path: { id } });
   const devices = (id) => get("/users/{id}/bound-devices", { path: { id } });
   const plans = () => cached("/tariffs");
+  // Ownership and default-name checks keep administrator labels intact. Names
+  // are the only field sent; existing subscription links and billing never change.
+  async function renameDefault(row, owner, id = row.id) {
+    if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(owner) || owner <= 0 || row.id !== id || row.telegram?.id !== owner || !["bot", "trial"].includes(row.source)) return false;
+    const defaults = [row.telegram.username ? "@" + row.telegram.username.replace(/^@/, "") : "", row.telegram.name?.trim(), `tg ${owner}`].filter(Boolean);
+    if (!defaults.includes(row.name)) return false;
+    const name = subscriptionName(row);
+    const { response } = await client.PATCH("/users/{id}", { params: { path: { id } }, body: { name } });
+    if (!response.ok) throw Object.assign(new Error("SDK HTTP " + response.status), { status: response.status });
+    return true;
+  }
   function subscription(u, tariffs) {
     return {
       id: u.id,
@@ -78,7 +89,7 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
     };
   }
   return {
-    async list(offset, limit) {
+    async list(offset, limit, reconcileNames = false) {
       // The list omits the Telegram owner. Read the cards in bounded batches.
       const page = await get("/users", { query: { offset, limit } });
       const tariffs = await plans();
@@ -87,7 +98,14 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
         const batch = await Promise.all(
           page.items.slice(i, i + 6).map(async (item) => {
             try {
-              return subscription(await one(item.id), tariffs);
+              const row = await one(item.id);
+              // Mikan's existing periodic subscriber sync is the fallback when the
+              // payment webhook is not configured. A refusal does not block the sync.
+              if (reconcileNames && row.telegram?.id) {
+                try { await renameDefault(row, row.telegram.id, item.id); }
+                catch (err) { console.warn("subscription name sync HTTP", err.status || 502); }
+              }
+              return subscription(row, tariffs);
             } catch (err) {
               if (err.status !== 404) throw err;
               return null;
@@ -123,22 +141,8 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
           return !!(await cached("/settings")).device_binding;
         case "User":
           return user(await one(id));
-        case "RenamePurchase": {
-          const owner = args[1];
-          if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(owner) || owner <= 0)
-            return false;
-          const row = await one(id);
-          // Only a freshly purchased, still-owned subscription with its automatic
-          // default name is eligible. Never overwrite an administrator's custom name.
-          if (row.id !== id || row.telegram?.id !== owner || !["bot", "trial"].includes(row.source))
-            return false;
-          const defaults = [row.telegram.username ? "@" + row.telegram.username.replace(/^@/, "") : "", row.telegram.name?.trim(), `tg ${owner}`].filter(Boolean);
-          if (!defaults.includes(row.name)) return false;
-          const name = subscriptionName(row);
-          const { response } = await client.PATCH("/users/{id}", { params: { path: { id } }, body: { name } });
-          if (!response.ok) throw Object.assign(new Error("SDK HTTP " + response.status), { status: response.status });
-          return true;
-        }
+        case "RenamePurchase":
+          return renameDefault(await one(id), args[1], id);
         case "SubURL":
           return (await one(id.ID)).sub_url || "";
         case "GrantsLeft":

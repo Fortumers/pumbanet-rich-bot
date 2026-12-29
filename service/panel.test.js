@@ -62,7 +62,10 @@ test("same username has separate stable subscription names and only the new defa
   cards.get(74).name = "Custom name";
   const patches = [];
   const api = panel("https://panel.example/api/v1", "mk_test", async req => {
-    const id = Number(new URL(req.url).pathname.split("/").at(-1));
+    const path = new URL(req.url).pathname;
+    if (path.endsWith("/tariffs")) return Response.json([]);
+    if (path.endsWith("/users")) return Response.json({total: 4, items: [...cards.keys()].map(id => ({id}))});
+    const id = Number(path.split("/").at(-1));
     const card = cards.get(id);
     if (!card) return Response.json({}, {status:404});
     if (req.method === "PATCH") {
@@ -86,4 +89,16 @@ test("same username has separate stable subscription names and only the new defa
   assert.equal(u.Name, "№72 · @demo");
   assert.equal(u.SDKLink, "https://sub.example/72");
   assert.equal(u.SDKOwner, 99);
+  // No webhook: the panel subscriber reconciliation handles older default names too.
+  // A transfer mismatch is never renamed by the payment-event path; the sync may
+  // only rename names matching the current linked account, never custom labels.
+  cards.get(73).telegram.username = "different_account";
+  const page = await api.list(0, 4, true);
+  assert.deepEqual(patches, [72,71]);
+  assert.equal(cards.get(71).name, "№71 · @demo");
+  assert.equal(cards.get(73).name, "@demo");
+  assert.equal(cards.get(74).name, "Custom name");
+  assert.equal(page.users.length, 4);
+  await api.list(0, 4, true);
+  assert.deepEqual(patches, [72,71]);
 });

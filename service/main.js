@@ -26,6 +26,7 @@ const server = http.createServer(async (req, res) => {
       data = await api.list(
         Number(url.searchParams.get("after") || 0),
         Number(url.searchParams.get("limit") || 50),
+        true,
       );
     } else if (req.method === "GET" && /^\/users\/\d+$/.test(url.pathname)) {
       data = await api.subscription(Number(url.pathname.slice(7)));
