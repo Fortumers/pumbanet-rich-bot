@@ -214,11 +214,27 @@ func (b *Bot) actionRows(ctx context.Context, cfg Config, w *words, chat int64, 
 				row = append(row, btn)
 			}
 		}
-		if len(row) > 0 {
-			out = append(out, row)
-		}
+		out = appendVisibleMenuRow(out, row, len(row) < len(r) && !fresh)
 	}
 	return out
+}
+
+// A conditional action may disappear (for example an already-used trial).
+// Pair its remaining compact button with the previous single-button row.
+// Keep explicitly selected two/three-button rows, native WebApps and copy actions intact.
+func appendVisibleMenuRow(rows [][]tgate.Button, row []tgate.Button, collapsed bool) [][]tgate.Button {
+	if len(row) == 0 {
+		return rows
+	}
+	if collapsed && len(row) == 1 && len(rows) > 0 && len(rows[len(rows)-1]) == 1 {
+		prev := rows[len(rows)-1][0]
+		cur := row[0]
+		if prev.WebApp == nil && prev.CopyText == nil && cur.WebApp == nil && cur.CopyText == nil {
+			rows[len(rows)-1] = []tgate.Button{prev, cur}
+			return rows
+		}
+	}
+	return append(rows, row)
 }
 
 // actionButton is one of the admin's buttons for chat; ok is false when it has nothing to do
