@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="590" viewBox="0 0 1280 590">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121e1b"/><stop offset="1" stop-color="#0c121a"/></linearGradient></defs>
+<rect x="1" y="1" width="1278" height="588" rx="26" stroke="#2f4d43" fill="url(#bg)" stroke-width="2"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="46" y="55" font-size="17" font-weight="bold" letter-spacing="2" fill="#88d5b0">PUMBA.NET / UI PREVIEW</text>
+<text x="46" y="93" font-size="30" font-weight="bold" fill="#eef2ef">Один аккаунт. Несколько подписок.</text>
+<text x="1230" y="53" font-size="15" text-anchor="end" fill="#83968d">Демонстрационные данные</text>
+<!-- Account card -->
+<rect x="46" y="125" width="745" height="410" rx="20" fill="#151f2c" stroke="#2c3f4b"/>
+<rect x="72" y="150" width="5" height="31" rx="2.5" fill="#f1a24d"/>
+<text x="91" y="173" font-weight="bold" font-size="23" fill="#ffb365">PUMBA.NET</text>
+<text x="761" y="171" text-anchor="end" font-size="14" font-weight="bold" fill="#899aaf">ЛИЧНЫЙ КАБИНЕТ</text>
+<circle cx="132" cy="235" r="41" fill="#f4a24e"/><text x="132" y="247" text-anchor="middle" font-size="32" font-weight="bold" fill="#192028">Д</text>
+<text x="191" y="231" font-size="27" font-weight="bold" fill="#f2f6f7">Демо-профиль</text>
+<text x="191" y="259" font-size="18" fill="#8da1b7">@demo</text>
+<text x="76" y="316" font-size="17" font-weight="bold" fill="#68e4b5">АКТИВНЫЕ ПОДПИСКИ / 02</text>
+<g>
+<rect x="72" y="335" width="692" height="77" rx="11" fill="#1e2c3d"/><rect x="72" y="345" width="4" height="57" rx="2" fill="#65e4b5"/>
+<text x="94" y="363" font-weight="bold" font-size="20" fill="#e1e9ed">Саванна · №101 · @demo</text>
+<text x="94" y="391" font-size="16" fill="#a2b3c4">Без срока действия</text>
+<text x="740" y="380" text-anchor="end" font-size="23" font-weight="bold" fill="#6de5b5">БЕССРОЧНО</text>
+<rect x="72" y="425" width="692" height="77" rx="11" fill="#1e2c3d"/><rect x="72" y="435" width="4" height="57" rx="2" fill="#65e4b5"/>
+<text x="94" y="453" font-weight="bold" font-size="20" fill="#e1e9ed">Клык · №102 · @demo</text>
+<text x="94" y="481" font-size="16" fill="#a2b3c4">Действует 24 дня</text>
+<text x="740" y="470" text-anchor="end" font-size="23" font-weight="bold" fill="#6de5b5">24 ДН.</text>
+</g>
+<!-- Menu panel -->
+<rect x="815" y="125" width="419" height="410" rx="20" fill="#151f2c" stroke="#2c3f4b"/>
+<text x="1024" y="173" font-size="21" font-weight="bold" text-anchor="middle" fill="#e9f1ed">Навигация бота</text>
+<rect x="848" y="199" width="354" height="82" rx="14" fill="#21372d"/>
+<text x="1025" y="230" font-size="18" font-weight="bold" text-anchor="middle" fill="#e0f6e8">Личный кабинет</text>
+<text x="1025" y="256" font-size="16" text-anchor="middle" fill="#a4c6b6">Выбран тариф №102</text>
+<rect x="929" y="299" width="188" height="45" rx="22.5" fill="#28563d"/>
+<text x="1023" y="328" text-anchor="middle" font-size="18" font-weight="bold" fill="#92f0b5">Тарифы</text>
+<rect x="846" y="356" width="172" height="45" rx="22.5" fill="#263747"/><rect x="1031" y="356" width="172" height="45" rx="22.5" fill="#263747"/>
+<text x="932" y="385" text-anchor="middle" font-size="17" font-weight="bold" fill="#e5edf1">Подписки</text>
+<text x="1117" y="385" text-anchor="middle" font-size="17" font-weight="bold" fill="#e5edf1">Профиль</text>
+<rect x="846" y="413" width="172" height="45" rx="22.5" fill="#1b83bc"/><rect x="1031" y="413" width="172" height="45" rx="22.5" fill="#263747"/>
+<text x="932" y="442" text-anchor="middle" font-size="17" font-weight="bold" fill="#f4fafb">Подключить</text>
+<text x="1117" y="442" text-anchor="middle" font-size="17" font-weight="bold" fill="#e5edf1">Поддержка ↗</text>
+<text x="1025" y="503" text-anchor="middle" font-size="15" fill="#8fa3b1">Каждая подписка имеет свой номер</text>
+<text x="46" y="570" font-size="15" fill="#91aca0">Пример оформления · фактический вид зависит от клиента Telegram и настроек администратора.</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101c19"/><stop offset="1" stop-color="#0b1016"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#46e6ac" stop-opacity=".24"/><stop offset="1" stop-color="#46e6ac" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe2a1"/><stop offset="1" stop-color="#ee923c"/></linearGradient>
+ <linearGradient id="green" x2="1" y2="1"><stop stop-color="#84f7c7"/><stop offset="1" stop-color="#1baf7e"/></linearGradient>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a1bba8" stroke-opacity=".065"/></pattern>
+</defs>
+<rect x="1" y="1" width="1278" height="418" rx="26" fill="url(#bg)" stroke="#375244" stroke-width="2"/>
+<rect x="2" y="2" width="1276" height="416" rx="24" fill="url(#grid)"/>
+<ellipse cx="1040" cy="210" rx="362" ry="208" fill="url(#glow)"/>
+<g font-family="DejaVu Sans, sans-serif">
+ <rect x="60" y="55" width="204" height="36" rx="18" fill="#192d27" stroke="#3b765d"/>
+ <circle cx="80" cy="73" r="5" fill="#7cf6bb"/>
+ <text x="95" y="79" font-size="16" font-weight="bold" letter-spacing="2" fill="#8ef0c1">MIKAN ADDON</text>
+ <text x="60" y="181" font-size="84" font-weight="bold" letter-spacing="-5" fill="#f3f5f2">PUMBA<tspan fill="url(#gold)">.NET</tspan></text>
+ <text x="65" y="232" font-size="31" font-weight="bold" fill="#d2dfd7">Telegram-бот для VPN-подписок</text>
+ <text x="65" y="273" font-size="20" fill="#96aca1">Личный кабинет • тарифы • управление доступом</text>
+ <path d="M65 313H686" stroke="#365143"/>
+ <text x="65" y="354" font-size="19" font-weight="bold" fill="#85e4b7">GO + NODE.JS</text>
+ <text x="249" y="354" font-size="19" fill="#d0d6d3">/</text>
+ <text x="272" y="354" font-size="19" font-weight="bold" fill="#d0d6d3">DOCKER</text>
+ <text x="393" y="354" font-size="19" fill="#d0d6d3">/</text>
+ <text x="417" y="354" font-size="19" font-weight="bold" fill="#d0d6d3">OPEN SOURCE</text>
+</g>
+<g transform="translate(1018 212)">
+ <circle r="174" fill="none" stroke="#5ddca6" stroke-opacity=".22" stroke-width="1"/>
+ <circle r="153" fill="none" stroke="#5ddca6" stroke-opacity=".22" stroke-dasharray="4 9"/>
+ <path d="M0-145 C-41-119-85-117-126-113 V-7 C-126 62-77 108 0 149 C77 108 126 62 126-7 V-113 C85-117 41-119 0-145Z" fill="#0e1b18" stroke="url(#green)" stroke-width="5"/>
+ <path d="M0-128 C-40-105-81-103-109-101V-5 C-109 52-67 94 0 131 C67 94 109 52 109-5V-101 C81-103 40-105 0-128Z" fill="none" stroke="#3c785d" stroke-width="1.5"/>
+ <!-- Geometric boar emblem -->
+ <path d="M-78-47L-91-98L-39-70L0-85L39-70L91-98L78-47L97-17L76 54L39 79L0 87L-39 79L-76 54L-97-17Z" fill="url(#gold)" stroke="#fbcc7f" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M-77-47L-64-35L-45-67L-84-88Z M77-47L64-35L45-67L84-88Z" fill="#8e4a29"/>
+ <path d="M-72-9L-36-25L-19-9L-41 4Z M72-9L36-25L19-9L41 4Z" fill="#15241d"/>
+ <path d="M-44 20Q0-8 44 20L52 47Q0 68-52 47Z" fill="#9e5537" stroke="#6b3725" stroke-width="2"/>
+ <ellipse cx="-18" cy="32" rx="7" ry="11" fill="#3d241d"/><ellipse cx="18" cy="32" rx="7" ry="11" fill="#3d241d"/>
+ <path d="M-48 54Q-77 46-77 15Q-95 54-57 68Z M48 54Q77 46 77 15Q95 54 57 68Z" fill="#fff1d2" stroke="#c7a17b" stroke-width="1.5"/>
+ <path d="M-27 69Q0 82 27 69" fill="none" stroke="#613a2a" stroke-width="4" stroke-linecap="round"/>
+</g>
+<circle cx="1176" cy="100" r="4" fill="#8ef0c1"/><circle cx="856" cy="308" r="4" fill="#8ef0c1"/>
+</svg>
