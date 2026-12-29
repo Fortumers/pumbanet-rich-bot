@@ -16,7 +16,7 @@ func TestPumbaRichMenuPreservesActions(t *testing.T) {
 		{{Text: "Back", CallbackData: "m"}},
 	}}
 	body, native, ok := richMenu("<b>Account</b>\nWelcome", kb)
-	if !ok || !strings.Contains(body, `<b>Account</b><br>Welcome`) || !strings.Contains(body, `data="tn:42" style="primary">A &amp; B`) || !strings.Contains(body, `url="https://t.me/PumbaHelp"`) || !strings.Contains(body, `data="m"`) {
+	if !ok || !strings.Contains(body, `<aside><b>Account</b><br>Welcome</aside>`) || !strings.Contains(body, `data="tn:42" style="primary">A &amp; B`) || !strings.Contains(body, `url="https://t.me/PumbaHelp"`) || !strings.Contains(body, `data="m"`) {
 		t.Fatalf("bad rich payload: %s", body)
 	}
 	if strings.Count(body, `<tg-button-row align="center">`) != 2 || strings.Contains(body, `align="left"`) {

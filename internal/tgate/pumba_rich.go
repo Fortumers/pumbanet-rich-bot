@@ -23,9 +23,12 @@ func richMenu(text string, kb *Keyboard) (string, *Keyboard, bool) {
 		return "", nil, false
 	}
 	var out strings.Builder
-	out.WriteString("<p>")
+	// Telegram's ordinary paragraph has no horizontal alignment. The
+	// documented pullquote block centers and wraps inline rich text without
+	// spacing hacks and preserves links and bold formatting.
+	out.WriteString("<aside>")
 	out.WriteString(strings.ReplaceAll(strings.ReplaceAll(text, "\r\n", "\n"), "\n", "<br>"))
-	out.WriteString("</p>")
+	out.WriteString("</aside>")
 	native := &Keyboard{InlineKeyboard: make([][]Button, 0)}
 	count := 0
 	for _, row := range kb.InlineKeyboard {
