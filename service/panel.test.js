@@ -55,3 +55,35 @@ test("SDK refusals never expose a credential or a private panel URL", async () =
     (err) => err.status === 403 && err.message === "SDK HTTP 403",
   );
 });
+
+test("same username has separate stable subscription names and only the new default name is patched", async () => {
+  const cards = new Map([71, 72, 73, 74].map(id => [id, { id, name: "@demo", source: "bot", telegram: { id: 99, username: "demo" }, sub_url: `https://sub.example/${id}` }]));
+  cards.get(73).telegram.id = 100;
+  cards.get(74).name = "Custom name";
+  const patches = [];
+  const api = panel("https://panel.example/api/v1", "mk_test", async req => {
+    const id = Number(new URL(req.url).pathname.split("/").at(-1));
+    const card = cards.get(id);
+    if (!card) return Response.json({}, {status:404});
+    if (req.method === "PATCH") {
+      const body = await req.json();
+      assert.deepEqual(Object.keys(body), ["name"]);
+      patches.push(id);
+      card.name = body.name;
+    }
+    return Response.json(card);
+  });
+  assert.equal((await api.rpc("User", [71])).Name, "№71 · @demo");
+  assert.equal((await api.rpc("User", [72])).Name, "№72 · @demo");
+  assert.equal(await api.rpc("RenamePurchase", [72,99]), true);
+  assert.equal(await api.rpc("RenamePurchase", [72,99]), false); // replay
+  assert.equal(await api.rpc("RenamePurchase", [73,99]), false); // other owner
+  assert.equal(await api.rpc("RenamePurchase", [74,99]), false); // custom name
+  assert.deepEqual(patches, [72]);
+  assert.equal(cards.get(71).name, "@demo");
+  assert.equal(cards.get(72).name, "№72 · @demo");
+  const u = await api.rpc("User", [72]);
+  assert.equal(u.Name, "№72 · @demo");
+  assert.equal(u.SDKLink, "https://sub.example/72");
+  assert.equal(u.SDKOwner, 99);
+});

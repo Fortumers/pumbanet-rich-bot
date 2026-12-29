@@ -3,12 +3,19 @@ import { createClient } from "@getmikan/sdk";
 const integer = (value) => ({ Int64: value ?? 0, Valid: value != null });
 const unix = (value) => (value ? Math.floor(Date.parse(value) / 1000) : null);
 
+// A stable visible number distinguishes even multiple plans bought by the same account.
+// This formats old subscriptions without modifying their stored names or credentials.
+function subscriptionName(row) {
+  const prefix = `№${row.id} · `;
+  const raw = String(row.name || "VPN").trim();
+  return raw.startsWith(prefix) ? raw : prefix + raw;
+}
 function user(row) {
   return {
     SDKLink: row.sub_url || "",
     SDKOwner: row.telegram?.id || 0,
     ID: row.id,
-    Name: row.name,
+    Name: subscriptionName(row),
     Status: row.state,
     TariffID: integer(row.tariff_id),
     ExpiresAt: integer(unix(row.expires_at)),
@@ -62,7 +69,7 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
   function subscription(u, tariffs) {
     return {
       id: u.id,
-      name: u.name,
+      name: subscriptionName(u),
       state: u.state,
       tariff_id: u.tariff_id,
       tariff_name: tariffs.find((t) => t.id === u.tariff_id)?.name ?? "",
@@ -116,6 +123,22 @@ export function panel(baseUrl, apiKey, fetchImpl = fetch) {
           return !!(await cached("/settings")).device_binding;
         case "User":
           return user(await one(id));
+        case "RenamePurchase": {
+          const owner = args[1];
+          if (!Number.isSafeInteger(id) || id <= 0 || !Number.isSafeInteger(owner) || owner <= 0)
+            return false;
+          const row = await one(id);
+          // Only a freshly purchased, still-owned subscription with its automatic
+          // default name is eligible. Never overwrite an administrator's custom name.
+          if (row.id !== id || row.telegram?.id !== owner || !["bot", "trial"].includes(row.source))
+            return false;
+          const defaults = [row.telegram.username ? "@" + row.telegram.username.replace(/^@/, "") : "", row.telegram.name?.trim(), `tg ${owner}`].filter(Boolean);
+          if (!defaults.includes(row.name)) return false;
+          const name = subscriptionName(row);
+          const { response } = await client.PATCH("/users/{id}", { params: { path: { id } }, body: { name } });
+          if (!response.ok) throw Object.assign(new Error("SDK HTTP " + response.status), { status: response.status });
+          return true;
+        }
         case "SubURL":
           return (await one(id.ID)).sub_url || "";
         case "GrantsLeft":
