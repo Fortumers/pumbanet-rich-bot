@@ -11,7 +11,7 @@
 
 [Установка](#-установка) · [Возможности](#-возможности) · [Обновление](#-обновление) · [Разработчикам](#-разработчикам)
 
-[Открыть бота Pumba.NET](https://t.me/pumbanet_bot) · [Все релизы](https://github.com/Fortumers/pumbanet-rich-bot/releases)
+[🌐 Сайт проекта и интерактивное демо](https://fortumers.github.io/pumbanet-rich-bot/) · [Открыть бота Pumba.NET](https://t.me/pumbanet_bot) · [Все релизы](https://github.com/Fortumers/pumbanet-rich-bot/releases)
 
 </div>
 
