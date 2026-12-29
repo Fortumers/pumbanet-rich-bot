@@ -67,4 +67,8 @@ jobs:
         run: |
           files=mikan-addon.json
           [ -f mikan-addon.json.sig ] && files="$files mikan-addon.json.sig"
-          gh release create "$GITHUB_REF_NAME" $files --title "$GITHUB_REF_NAME" --notes "Образ: ${{ steps.names.outputs.image }}@${{ steps.build.outputs.digest }}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" $files --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" $files --title "$GITHUB_REF_NAME" --notes "Image: ${{ steps.names.outputs.image }}@${{ steps.build.outputs.digest }}"
+          fi
