@@ -4,7 +4,7 @@
 #   docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=1.0.0 --build-arg ADDON_ID=subs-bot .
 FROM --platform=$BUILDPLATFORM golang:1.27 AS build
 WORKDIR /src
-COPY go.mod ./
+COPY go.mod go.sum ./
 COPY cmd/ cmd/
 COPY internal/ internal/
 ARG TARGETOS TARGETARCH

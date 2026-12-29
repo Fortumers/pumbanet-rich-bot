@@ -1,3 +1,9 @@
+# Pumba.NET - personalized account card (2.0.3-pumba.3)
+
+- Renders a PNG in memory for the individual private chat on the account menu, listing every active linked subscription, expiration (UTC), remaining days, and unlimited terms. Flags three days or fewer. Current Telegram first/last name and username come from allowed getChat.
+- Mikan's current Bot API proxy does not expose getUserProfilePhotos/getFile or file download, so the profile badge is a monogram; no profile picture scraping or extra credentials. No personal information is put into a public URL, build, storage or logs.
+- Optional rich media edit with an attached PNG; ordinary Rich Message menu remains as fallback on rejection. No new permissions or changes to payment or subscription authority. Disable with PUMBANET_PROFILE_CARD=0.
+- Existing menu, settings, SDK key and store must be preserved during upgrade. Live rendering must be tested after the release.
 # Pumba.NET - compact Rich Bot (2.0.3-pumba.2)
 
 Custom local derivative of looksmm/mikan-subs-bot v2.0.2 (commit c735c259a7080aca4a58466284281a3b4f350c5d). Original attribution and sources are retained. This is not an official release of Mikan or of the upstream addon.
