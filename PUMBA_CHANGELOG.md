@@ -1,4 +1,4 @@
-# Pumba.NET - compact Rich Bot (2.0.3-pumba.1)
+# Pumba.NET - compact Rich Bot (2.0.3-pumba.2)
 
 Custom local derivative of looksmm/mikan-subs-bot v2.0.2 (commit c735c259a7080aca4a58466284281a3b4f350c5d). Original attribution and sources are retained. This is not an official release of Mikan or of the upstream addon.
 
@@ -14,9 +14,9 @@ Custom local derivative of looksmm/mikan-subs-bot v2.0.2 (commit c735c259a7080ac
 Run go test ./... and go vet ./... with Go 1.27. A fake Telegram HTTP server verifies rich payloads, callback preservation, native WebApp/copy controls and 400/403/429 fallback. This does not claim live Telegram rendering has been tested.
 
 ## Deployment
-The existing Mikan protocol 2 add-on requires a container image and a release manifest with its matching immutable digest. The upstream release workflow builds linux/amd64 and linux/arm64; use a separate authorized registry/repository and a custom release tag v2.0.3-pumba.1. Do not point a manifest at the upstream image (it would run unmodified upstream code). Sign with your own trusted key; never impersonate upstream or disable signature verification. The local install UI for Mikan protocol 3 is not a direct protocol 2 ZIP uploader.
+The existing Mikan protocol 2 add-on requires a container image and a release manifest with its matching immutable digest. The upstream release workflow builds linux/amd64 and linux/arm64; use a separate authorized registry/repository and a custom release tag v2.0.3-pumba.2. Do not point a manifest at the upstream image (it would run unmodified upstream code). Sign with your own trusted key; never impersonate upstream or disable signature verification. The local install UI for Mikan protocol 3 is not a direct protocol 2 ZIP uploader.
 
-Original add-on ID subs-bot is intentionally unchanged in the source for compatibility with the current settings. Before an in-place migration verify source/trust/ID handling and full server backup. Do not uninstall the existing add-on to install this build: uninstall can erase its stored data. Do not switch production bot holder until an approved test environment has verified all callback and payment paths. Keep original add-on available for rollback. The installed panel's v0.5.4.0-rc.2 proxy allows editMessageText but does not allow sendRichMessage, so this version uses existing documented edits; if it rejects rich_message, native menus still work. Do not grant additional access just to enable this feature.
+The new add-on ID pumbanet-rich allows side-by-side installation: Mikan pins an installed add-on ID to its original source. Export and import menu/settings/auto rules, verify SDK access and preserve legacy KV data; do not delete the original add-on. Do not uninstall the existing add-on to install this build: uninstall can erase its stored data. Do not switch production bot holder until an approved test environment has verified all callback and payment paths. Keep original add-on available for rollback. The installed panel's v0.5.4.0-rc.2 proxy allows editMessageText but does not allow sendRichMessage, so this version uses existing documented edits; if it rejects rich_message, native menus still work. Do not grant additional access just to enable this feature.
 
 No credentials or real customer information are contained in this repository or build.
 
