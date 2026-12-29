@@ -101,7 +101,12 @@ func (b *Bot) shopList(ctx context.Context, w *words, title, prefix, notice stri
 	for _, o := range offers {
 		desc := billing.DescribeOffer(o, lang)
 		lines = append(lines, "• <b>"+html.EscapeString(o.Tariff.Name)+"</b> — "+html.EscapeString(desc)+noteOf(o.Tariff.Description))
-		rows = append(rows, []tgate.Button{{Text: o.Tariff.Name + " · " + w.cheapest(o), CallbackData: prefix + ":" + strconv.FormatInt(o.Tariff.ID, 10)}})
+		button := tgate.Button{Text: o.Tariff.Name + " · " + w.cheapest(o), CallbackData: prefix + ":" + strconv.FormatInt(o.Tariff.ID, 10)}
+		if len(rows) > 0 && len(rows[len(rows)-1]) == 1 {
+			rows[len(rows)-1] = append(rows[len(rows)-1], button)
+		} else {
+			rows = append(rows, []tgate.Button{button})
+		}
 	}
 	if len(offers) == 0 {
 		lines = append(lines, html.EscapeString(w.payUnavailable))

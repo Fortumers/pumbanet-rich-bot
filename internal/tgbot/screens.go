@@ -54,7 +54,8 @@ func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice s
 		home := []tgate.Button{{Text: w.back, CallbackData: "m"}}
 		switch cmd {
 		case "b":
-			return textPage(b.shopList(ctx, w, w.buyTitle, "tn", notice, home))
+			text, kb := b.shopList(ctx, w, w.buyTitle, "tn", notice, home)
+			return menuPage{text: text, kb: kb, rich: true}
 		case "tn":
 			return textPage(b.shopTariff(ctx, w, arg, "tn", "pn", shopBack(w, "tn", arg, "b")))
 		case "pn":
@@ -172,7 +173,9 @@ func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice s
 				kb.InlineKeyboard = append(kb.InlineKeyboard, []tgate.Button{{Text: labelOf(cfg, "support", w.support), URL: sup}})
 			}
 			kb.InlineKeyboard = append(kb.InlineKeyboard, back)
-			return editPage("renew", textPage(text, kb))
+			page := editPage("renew", textPage(text, kb))
+			page.rich = page.media == nil
+			return page
 		}
 		rows := [][]tgate.Button{}
 		if sup := b.menuSupport(ctx, cfg); sup != "" {

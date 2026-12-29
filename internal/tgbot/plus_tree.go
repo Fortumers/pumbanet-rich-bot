@@ -157,7 +157,7 @@ func (b *Bot) drawTree(ctx context.Context, cfg Config, w *words, chat int64, m 
 	if len(rows) == 0 {
 		return menuPage{text: out, media: sc.Media}, true
 	}
-	return menuPage{text: out, media: sc.Media, kb: &tgate.Keyboard{InlineKeyboard: rows}}, true
+	return menuPage{text: out, media: sc.Media, kb: &tgate.Keyboard{InlineKeyboard: rows}, rich: sc.Media == nil}, true
 }
 
 func hasDoing(rows [][]plus.Action, do string) bool {

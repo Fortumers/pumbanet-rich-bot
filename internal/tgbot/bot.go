@@ -228,10 +228,14 @@ func (b *Bot) onPress(ctx context.Context, q *tgate.CallbackQuery) {
 	data, notice := b.act(ctx, chat, q.Data)
 	b.d.Outbox.Press(chat, "edit:"+strconv.FormatInt(chat, 10)+":"+strconv.FormatInt(msg, 10), func(ctx context.Context, c *tgate.Client) error {
 		page := b.screen(ctx, b.config(ctx), chat, data, notice)
-		if page.media != nil || page.qr != "" || q.Message.Text == "" {
+		if page.media != nil || page.qr != "" || (q.Message.Text == "" && len(q.Message.RichMessage) == 0) {
 			return b.replaceMenu(ctx, c, chat, page)
 		}
-		if err := c.Edit(ctx, chat, msg, page.text, page.kb); err != nil {
+		edit := c.Edit
+		if page.rich {
+			edit = c.CompactMenuEdit
+		}
+		if err := edit(ctx, chat, msg, page.text, page.kb); err != nil {
 			var ae *tgate.APIError
 			if errors.As(err, &ae) && ae.Code == 429 {
 				return err

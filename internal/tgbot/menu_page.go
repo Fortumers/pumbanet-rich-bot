@@ -13,6 +13,7 @@ type menuPage struct {
 	kb    *tgate.Keyboard
 	media *plus.Media
 	qr    string
+	rich  bool
 }
 
 func textPage(text string, kb *tgate.Keyboard) menuPage { return menuPage{text: text, kb: kb} }
@@ -27,5 +28,11 @@ func (p menuPage) send(ctx context.Context, c *tgate.Client, chat int64) (tgate.
 	if p.media != nil {
 		return c.SendMedia(ctx, chat, p.media.Kind, p.media.Source, p.text, p.kb, false)
 	}
-	return c.Send(ctx, chat, p.text, p.kb, false)
+	sent, err := c.Send(ctx, chat, p.text, p.kb, false)
+	// The original native menu is already usable. Editing it into rich form
+	// is optional, and failure never causes a duplicate message.
+	if err == nil && p.rich && sent.MessageID != 0 {
+		_, _ = c.EditRichMenu(ctx, chat, sent.MessageID, p.text, p.kb)
+	}
+	return sent, err
 }
