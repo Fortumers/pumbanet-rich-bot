@@ -21,7 +21,16 @@ import (
 // confirm a new link, rn:<user> issue it (reissue.go).
 
 // screen renders what the chat sees for a press: text (HTML) and buttons.
-func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice string) menuPage {
+func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice string) (page menuPage) {
+	defer func() {
+		page.text = displayMenuBrand(page.text)
+		// Native media, QR and structured code/quotes stay on their original
+		// paths. All ordinary interactive text menus get responsive centering.
+		if page.kb != nil && page.media == nil && page.qr == "" &&
+			!strings.Contains(page.text, "<pre") && !strings.Contains(page.text, "<blockquote") {
+			page.rich = true
+		}
+	}()
 	w := wordsFor(cfg.Lang)
 	cmd, arg, _ := strings.Cut(data, ":")
 	// The channel stands in front of every screen but paying (ungated). Asked here, as the

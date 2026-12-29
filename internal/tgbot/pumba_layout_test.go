@@ -29,3 +29,11 @@ func TestCompactConditionalRows(t *testing.T) {
 		t.Fatalf("native action was unexpectedly moved: %+v", rows)
 	}
 }
+
+func TestDisplayMenuBrandDoesNotChangeLinks(t *testing.T) {
+	got := displayMenuBrand("<b>Pumba.NET | Account</b>\nhttps://pumba.net/path\n<a href=\"https://pumba.net/path\">Support</a>\nPUMBA.NET!")
+	want := "<b>Pumba\u2024NET | Account</b>\nhttps://pumba.net/path\n<a href=\"https://pumba.net/path\">Support</a>\nPUMBA\u2024NET!"
+	if got != want {
+		t.Fatalf("brand display: got %q; want %q", got, want)
+	}
+}

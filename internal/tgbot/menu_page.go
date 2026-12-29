@@ -2,6 +2,8 @@ package tgbot
 
 import (
 	"context"
+	"regexp"
+	"strings"
 
 	"subsbot/internal/plus"
 	"subsbot/internal/qr"
@@ -40,4 +42,15 @@ func (p menuPage) send(ctx context.Context, c *tgate.Client, chat int64) (tgate.
 		}
 	}
 	return sent, err
+}
+
+// A dot that looks like a full stop but is not a DNS separator prevents
+// Telegram's automatic URL detection. Match a standalone brand only, never
+// the host of an actual link or a URL attribute.
+var menuBrand = regexp.MustCompile(`(?i)(^|[\s>])pumba\.net($|[\s<!?;,|:])`)
+
+func displayMenuBrand(s string) string {
+	return menuBrand.ReplaceAllStringFunc(s, func(match string) string {
+		return strings.Replace(match, ".", "\u2024", 1)
+	})
 }
