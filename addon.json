@@ -1,6 +1,6 @@
 {
   "id": "subs-bot",
-  "name": {"ru": "Бот подписчиков", "en": "Subscribers' bot"},
+  "name": {"ru": "Pumba.NET - компактный бот", "en": "Pumba.NET compact bot"},
   "description": {
     "ru": "Меню по статусу и тарифу подписчика, рассылки с вложениями и уведомления по вебхукам mikan. Подписку можно скопировать кнопкой или подключить по QR-коду.",
     "en": "Telegram subscriber menus by status and tariff, broadcasts with attachments, and notifications triggered by mikan webhooks. Subscribers can copy their link or connect a device by QR code."
