@@ -157,7 +157,11 @@ func (b *Bot) drawTree(ctx context.Context, cfg Config, w *words, chat int64, m 
 	if len(rows) == 0 {
 		return menuPage{text: out, media: sc.Media}, true
 	}
-	return menuPage{text: out, media: sc.Media, kb: &tgate.Keyboard{InlineKeyboard: rows}, rich: sc.Media == nil}, true
+	page := menuPage{text: out, media: sc.Media, kb: &tgate.Keyboard{InlineKeyboard: rows}, rich: sc.Media == nil}
+	if root {
+		page = b.withProfileImage(ctx, cfg, chat, s.list, page)
+	}
+	return page, true
 }
 
 func hasDoing(rows [][]plus.Action, do string) bool {

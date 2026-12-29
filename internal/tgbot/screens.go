@@ -79,7 +79,7 @@ func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice s
 		if page, shown := b.treeFor(ctx, cfg, w, chat, "m", "", notice, subsOf{list: list, u: u, ok: ok}); shown {
 			return page // plus: the admin's first screen
 		}
-		return textPage(b.welcome(ctx, cfg, w, chat, notice))
+		return b.withProfileImage(ctx, cfg, chat, list, textPage(b.welcome(ctx, cfg, w, chat, notice)))
 	}
 	now := b.d.Now()
 	vars := b.vars(ctx, w, u, now)
@@ -202,7 +202,7 @@ func (b *Bot) screen(ctx context.Context, cfg Config, chat int64, data, notice s
 	if page, shown := b.treeFor(ctx, cfg, w, chat, "m", "", notice, subsOf{list: list, u: u, ok: ok}); shown {
 		return page // plus: the admin's main menu
 	}
-	return textPage(withNotice(render(pick(cfg.Texts.Main, w.main), vars)), b.menu(ctx, cfg, w, chat, len(list)))
+	return b.withProfileImage(ctx, cfg, chat, list, textPage(withNotice(render(pick(cfg.Texts.Main, w.main), vars)), b.menu(ctx, cfg, w, chat, len(list))))
 }
 
 func (b *Bot) welcome(ctx context.Context, cfg Config, w *words, chat int64, notice string) (string, *tgate.Keyboard) {

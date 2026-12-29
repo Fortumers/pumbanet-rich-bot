@@ -14,6 +14,7 @@ type menuPage struct {
 	media *plus.Media
 	qr    string
 	rich  bool
+	card  []byte
 }
 
 func textPage(text string, kb *tgate.Keyboard) menuPage { return menuPage{text: text, kb: kb} }
@@ -32,7 +33,11 @@ func (p menuPage) send(ctx context.Context, c *tgate.Client, chat int64) (tgate.
 	// The original native menu is already usable. Editing it into rich form
 	// is optional, and failure never causes a duplicate message.
 	if err == nil && p.rich && sent.MessageID != 0 {
-		_, _ = c.EditRichMenu(ctx, chat, sent.MessageID, p.text, p.kb)
+		if len(p.card) > 0 {
+			_ = c.CompactCardEdit(ctx, chat, sent.MessageID, p.text, p.kb, p.card)
+		} else {
+			_, _ = c.EditRichMenu(ctx, chat, sent.MessageID, p.text, p.kb)
+		}
 	}
 	return sent, err
 }

@@ -235,6 +235,11 @@ func (b *Bot) onPress(ctx context.Context, q *tgate.CallbackQuery) {
 		if page.rich {
 			edit = c.CompactMenuEdit
 		}
+		if len(page.card) > 0 {
+			edit = func(ctx context.Context, chat, msg int64, text string, kb *tgate.Keyboard) error {
+				return c.CompactCardEdit(ctx, chat, msg, text, kb, page.card)
+			}
+		}
 		if err := edit(ctx, chat, msg, page.text, page.kb); err != nil {
 			var ae *tgate.APIError
 			if errors.As(err, &ae) && ae.Code == 429 {
